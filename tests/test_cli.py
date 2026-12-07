@@ -550,3 +550,70 @@ def test_markdown_and_json_cannot_be_combined(api, capsys):
         report(api, "--markdown", "--json")
     assert exc.value.code == 2
     assert api.calls == []
+
+
+def jobs_and_steps(data):
+    return {(entry["job"], entry["step"]) for w in data["workflows"] for entry in w["steps"]}
+
+
+def test_job_limits_the_report_and_the_exit_status_to_that_job(api, capsys):
+    assert report(api, "--weeks", "3", "--job", "lint") == 0
+    out = capsys.readouterr().out
+    assert "  lint / Run ruff " in out and "test (ubuntu-latest)" not in out
+    assert out.splitlines()[-1].startswith("No step got slower")
+    _, data = as_json(api, capsys, "--weeks", "3", "--job", "lint")
+    assert data["jobs"] == ["lint"]
+    assert {job for job, _ in jobs_and_steps(data)} == {"lint"}
+
+
+@pytest.mark.parametrize(
+    "names",
+    [["test"], ["test (ubuntu-latest)"], ["lint", "test"], ["test", "test (ubuntu-latest)"]],
+)
+def test_a_matrix_job_is_named_with_or_without_its_values(api, capsys, names):
+    options = [option for name in names for option in ("--job", name)]
+    code, data = as_json(api, capsys, "--weeks", "3", *options)
+    assert code == 1
+    expected = {"test (ubuntu-latest)"} | ({"lint"} if "lint" in names else set())
+    assert {job for job, _ in jobs_and_steps(data)} == expected
+
+
+def test_a_job_name_must_match_whole_words(api, capsys):
+    assert report(api, "--weeks", "3", "--job", "tes") == 2
+    assert capsys.readouterr().err.endswith(
+        "ci-drift: --job tes: no job of that name in these runs\n"
+    )
+
+
+def test_an_unknown_job_exits_two(api, capsys):
+    assert report(api, "--weeks", "3", "--job", "lint", "--job", "deploy\x1b[2J") == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.endswith("ci-drift: --job deploy?[2J: no job of that name in these runs\n")
+
+
+def test_a_job_that_never_succeeded_is_known_but_has_nothing_to_show(api, capsys):
+    assert report(api, "--weeks", "3", "--job", "docs") == 0
+    out = capsys.readouterr().out
+    assert "CI (.github/workflows/ci.yml)" not in out
+    assert out.splitlines()[-1].startswith("No step got slower")
+
+
+def test_job_without_runs_is_not_an_error(capsys):
+    assert report(FakeApi(synthetic([])), "--job", "deploy") == 0
+
+
+def test_workflows_without_the_job_are_not_listed(capsys):
+    api = FakeApi(synthetic([("2026-12-01", {"Build": 60})]))
+    other = synthetic(
+        [("2026-12-01", {"Deploy": 30})], workflow=("Release", ".github/workflows/release.yml")
+    )
+    other_jobs = other[f"repos/{REPO}/actions/runs/100/jobs"]
+    other_jobs["jobs"][0]["name"] = "publish"
+    api.responses[f"repos/{REPO}/actions/runs"]["workflow_runs"].append(
+        other[f"repos/{REPO}/actions/runs"]["workflow_runs"][0] | {"id": 200}
+    )
+    api.responses[f"repos/{REPO}/actions/runs/200/jobs"] = other_jobs
+    report(api, "--weeks", "2", "--job", "publish")
+    out = capsys.readouterr().out
+    assert "Release (.github/workflows/release.yml)" in out and "CI (" not in out
