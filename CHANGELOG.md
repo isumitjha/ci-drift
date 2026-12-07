@@ -4,6 +4,10 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- `--markdown` prints the report as Markdown tables, for a job summary or an issue. Workflow, job and step names are put in code spans, so they cannot add formatting, links or mentions.
+
 ## [0.1.0]
 
 ### Added

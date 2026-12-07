@@ -52,6 +52,7 @@ The latest week with runs is compared with all the weeks before it. A step is fl
 | `--min-seconds SECONDS` | 30 | How much it must grow in seconds |
 | `--no-cache` | | Neither read nor write the cache |
 | `--json` | | Print the report as JSON |
+| `--markdown` | | Print the report as Markdown, for a job summary or an issue |
 
 `--json` has every week of every step, in seconds, with the number of samples, and a `regression` object for flagged steps:
 
@@ -75,6 +76,27 @@ ci-drift owner/repo --json | jq '.workflows[].steps[] | select(.regression) | {j
 
 `increase_percent` is `null` when the step used to take 0 seconds; such a step is flagged on `--min-seconds` alone.
 
+`--markdown` prints the same report as Markdown tables, to add to a job summary or paste into an issue. Each cell is the p50 / p95 of that week:
+
+```markdown
+### Step durations: `owner/repo`, `main`
+
+6 successful runs since 2026-11-16. Each cell is the p50 / p95 of a step's duration in that week (UTC).
+
+#### `CI` (`.github/workflows/ci.yml`)
+
+| Job / step | 2026-W47 | 2026-W48 | 2026-W49 | Change |
+| :-- | --: | --: | --: | :-- |
+| Runs | 2 | 2 | 2 |  |
+| `lint / Run ruff` | 12s / 12s | 12s / 12s | 12s / 12s |  |
+| `test (ubuntu-latest) / Run tests` | 2m55s / 3m00s | 3m00s / 3m05s | 4m50s / 4m59s | **+1m53s (+63%)** |
+| `test (ubuntu-latest) / Upload coverage` | 20s / 22s | 21s / 21s | - / - |  |
+
+1 step got slower in the latest week (p50 at least 20% and 30s above the weeks before).
+```
+
+Names are put in code spans, so a step name cannot add formatting, links or user mentions.
+
 | Exit code | Meaning |
 | --------- | ------- |
 | 0 | No step got slower (also when there were no runs to compare) |
@@ -84,7 +106,7 @@ ci-drift owner/repo --json | jq '.workflows[].steps[] | select(.regression) | {j
 
 ### On a schedule
 
-Because a slowdown makes the exit code 1, a weekly workflow can watch a repository and fail when a step gets slower. gh is installed on GitHub's hosted runners and only needs a token:
+Because a slowdown makes the exit code 1, a weekly workflow can watch a repository, show the report in its job summary and fail when a step gets slower. gh is installed on GitHub's hosted runners and only needs a token:
 
 ```yaml
 on:
@@ -97,7 +119,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
-      - run: uvx --from git+https://github.com/isumitjha/ci-drift@v0.1.0 ci-drift "$GITHUB_REPOSITORY" --workflow ci.yml
+      - run: >-
+          uvx --from git+https://github.com/isumitjha/ci-drift@v0.2.0 ci-drift "$GITHUB_REPOSITORY"
+          --workflow ci.yml --markdown >> "$GITHUB_STEP_SUMMARY"
         env:
           GH_TOKEN: ${{ github.token }}
 ```
@@ -127,7 +151,7 @@ The cache folder is created readable only by you. If other users can write to it
 - **Read-only.** It only sends GET requests, through `gh api --method GET`. Authentication is gh's job: `ci-drift` never reads or sees a token.
 - **Fixed program, no shell.** gh is only run from absolute `PATH` entries, never from `.` or another relative entry, with an argument list instead of a shell, no stdin and a 60-second timeout per call.
 - **Checked input.** `OWNER/REPO` and `--workflow` must be valid GitHub names before they become part of a URL, and every query value, such as the branch, is URL-encoded, so none of them can reach another API path, add parameters or use gh's `{owner}` placeholders. Run IDs and attempt numbers must be positive integers before they become a cache file name, so nothing is written outside the cache folder.
-- **Clean output.** Control characters in anything from the API or gh, such as step names and error messages, are shown as `?`, so they cannot move the cursor, change the terminal title or hide text. `--json` escapes them.
+- **Clean output.** Control characters in anything from the API or gh, such as step names and error messages, are shown as `?`, so they cannot move the cursor, change the terminal title or hide text. `--json` escapes them, and `--markdown` puts names in code spans.
 
 ## Limits
 
@@ -148,7 +172,6 @@ Tests answer API calls from responses in the shape GitHub returns (`tests/fixtur
 
 ## Roadmap
 
-- A Markdown report to paste into an issue or a job summary
 - Only some jobs of a workflow
 - Queue time: how long jobs wait for a runner
 

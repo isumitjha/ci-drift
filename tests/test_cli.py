@@ -479,3 +479,74 @@ def test_version_flag(capsys):
         main(["--version"])
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip() == "0.1.0"
+
+
+CELLS = "Each cell is the p50 / p95 of a step's duration in that week (UTC)."
+
+
+def test_markdown_report(api, capsys):
+    assert report(api, "--weeks", "3", "--markdown", "--workflow", "ci.yml") == 1
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[:9] == [
+        "### Step durations: `octo-org/octo-repo`, `ci.yml` on `main`",
+        "",
+        f"6 successful runs since 2026-11-16. {CELLS}",
+        "",
+        "#### `CI` (`.github/workflows/ci.yml`)",
+        "",
+        "| Job / step | 2026-W47 | 2026-W48 | 2026-W49 | Change |",
+        "| :-- | --: | --: | --: | :-- |",
+        "| Runs | 2 | 2 | 2 |  |",
+    ]
+    assert (
+        "| `test (ubuntu-latest) / Run tests` | 2m55s / 3m00s | 3m00s / 3m05s | 4m50s / 4m59s "
+        "| **+1m53s (+63%)** |"
+    ) in lines
+    assert (
+        "| `test (ubuntu-latest) / Upload coverage` | 20s / 22s | 21s / 21s | - / - |  |" in lines
+    )
+    assert lines[-2:] == [
+        "",
+        "1 step got slower in the latest week (p50 at least 20% and 30s above the weeks before).",
+    ]
+
+
+def test_markdown_names_cannot_format_link_mention_or_split_a_cell(api, capsys):
+    name = "Notify @octocat | [docs](https://example.com) ``x`` **now**\x1b[2J"
+    api.responses[f"repos/{REPO}/actions/runs/30005/jobs"]["jobs"][0]["steps"][2]["name"] = name
+    report(api, "--weeks", "3", "--markdown")
+    cell = "```lint / Notify @octocat \\| [docs](https://example.com) ``x`` **now**?[2J```"
+    assert f"| {cell} | - / - | - / - | 12s / 12s |  |" in capsys.readouterr().out.splitlines()
+
+
+@pytest.mark.parametrize(
+    ("job", "cell"), [("a`b", "``a`b / Set up job``"), ("`edge", "`` `edge / Set up job ``")]
+)
+def test_markdown_code_spans_get_a_longer_fence(api, capsys, job, cell):
+    api.responses[f"repos/{REPO}/actions/runs/30005/jobs"]["jobs"][0]["name"] = job
+    report(api, "--weeks", "3", "--markdown")
+    assert f"| {cell} | - / - | - / - | 2s / 2s |  |" in capsys.readouterr().out.splitlines()
+
+
+def test_markdown_escapes_pipes_only_inside_the_table(api, capsys):
+    api.responses[f"repos/{REPO}/actions/runs/30005/jobs"]["jobs"][0]["name"] = "a|b"
+    report(api, "--weeks", "3", "--markdown", "--branch", "rel|1")
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == "### Step durations: `octo-org/octo-repo`, `rel|1`"
+    assert "| `a\\|b / Set up job` | - / - | - / - | 2s / 2s |  |" in lines
+
+
+def test_markdown_without_runs(capsys):
+    assert report(FakeApi(synthetic([])), "--markdown", "--branch", "dev") == 0
+    assert capsys.readouterr().out.splitlines() == [
+        "### Step durations: `octo-org/octo-repo`, `dev`",
+        "",
+        f"0 successful runs since 2026-11-09. {CELLS}",
+    ]
+
+
+def test_markdown_and_json_cannot_be_combined(api, capsys):
+    with pytest.raises(SystemExit) as exc:
+        report(api, "--markdown", "--json")
+    assert exc.value.code == 2
+    assert api.calls == []
