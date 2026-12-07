@@ -48,6 +48,7 @@ The latest week with runs is compared with all the weeks before it. A step is fl
 | `--workflow FILE` | every workflow | Only runs of this workflow, by file name such as `ci.yml` (or `.github/workflows/ci.yml`) or by its numeric ID |
 | `--branch NAME` | the repository's default branch | Only runs on this branch |
 | `--job NAME` | every job | Only this job; repeat for more |
+| `--queue` | | Also show how long each job waited for a runner |
 | `--weeks N` | 4 | How many weeks to show, the current one included (2 to 52) |
 | `--min-percent PERCENT` | 20 | How much a step's p50 must grow, in percent, to be flagged |
 | `--min-seconds SECONDS` | 30 | How much it must grow in seconds |
@@ -56,6 +57,8 @@ The latest week with runs is compared with all the weeks before it. A step is fl
 | `--markdown` | | Print the report as Markdown, for a job summary or an issue |
 
 `--job` limits the report, and the exit status, to the jobs you name, which is useful when a workflow also has jobs whose speed you do not control, such as a deploy. A matrix job can be named with its values, `--job "test (ubuntu-latest)"`, or without them, `--job test`, which covers every combination. A name that matches no job in the runs is an error, so a typo cannot hide a slowdown.
+
+`--queue` adds a `(queued)` row at the top of each job: the time from when the job was created to when a runner picked it up. It is flagged like a step, so a pool of self-hosted runners that can no longer keep up shows as a slowdown even when every step runs as fast as before. It is off by default because the wait for GitHub's hosted runners is outside your control.
 
 `--json` has every week of every step, in seconds, with the number of samples, and a `regression` object for flagged steps:
 
@@ -77,7 +80,7 @@ ci-drift owner/repo --json | jq '.workflows[].steps[] | select(.regression) | {j
 }
 ```
 
-`increase_percent` is `null` when the step used to take 0 seconds; such a step is flagged on `--min-seconds` alone.
+`increase_percent` is `null` when the step used to take 0 seconds; such a step is flagged on `--min-seconds` alone. A `(queued)` row has `"step": null`.
 
 `--markdown` prints the same report as Markdown tables, to add to a job summary or paste into an issue. Each cell is the p50 / p95 of that week:
 
@@ -136,7 +139,7 @@ The cache starts empty on every run there, so each run makes one API call per wo
 1. Unless `--branch` is given, `gh api repos/OWNER/REPO` gives the default branch.
 2. `gh api repos/OWNER/REPO/actions/runs` (or `actions/workflows/FILE/runs`) lists the successful runs on that branch created since the Monday the window starts on, 100 per page. GitHub also lists pull requests from forks whose branch has the same name, such as a fork's `main`; those are left out.
 3. For each run, `gh api repos/OWNER/REPO/actions/runs/ID/jobs?filter=latest` gives the latest attempt of each job, so a job that was re-run counts once, with the attempt that passed.
-4. Each run counts in the week its latest attempt started. Only successful jobs and successful steps count: skipped steps, cancelled ones and ones that failed in a job that went on (`continue-on-error`) are left out, so a step that hit its timeout does not skew the week.
+4. Each run counts in the week its latest attempt started. A step's duration is from its start to its end; with `--queue`, a job's wait is from its creation to its start. Only successful jobs and successful steps count: skipped steps, cancelled ones and ones that failed in a job that went on (`continue-on-error`) are left out, so a step that hit its timeout does not skew the week.
 5. Steps are grouped by workflow, job name and step name. Jobs are listed by name, and the steps of each job in the order they ran in the newest run. Each combination of a matrix job, such as `test (ubuntu-latest)`, is its own job; a renamed step starts a new row.
 
 p50 and p95 interpolate linearly between the two nearest values, the same as numpy's default and `PERCENTILE.INC` in spreadsheets.
@@ -172,10 +175,6 @@ uv run pytest
 ```
 
 Tests answer API calls from responses in the shape GitHub returns (`tests/fixtures/`), either directly or through a stand-in for `gh` on a temporary `PATH`, so they need no network and no token. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
-
-## Roadmap
-
-- Queue time: how long jobs wait for a runner
 
 ## License
 

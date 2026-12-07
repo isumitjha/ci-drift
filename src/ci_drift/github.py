@@ -18,7 +18,7 @@ Api = Callable[[str], Any]
 TIMEOUT = 60  # seconds for each gh call
 PER_PAGE = 100
 MAX_PAGES = 10  # GitHub returns at most 1,000 runs for a filtered list
-CACHE_VERSION = 1
+CACHE_VERSION = 2  # 2 added the times a job was created and started
 # With these set, gh writes colours or starts a pager even when its output is a pipe.
 TTY_VARIABLES = ("GH_FORCE_TTY", "CLICOLOR_FORCE")
 
@@ -170,6 +170,8 @@ def as_job(item: Any) -> dict | None:
     return {
         "name": item["name"],
         "conclusion": item.get("conclusion"),
+        "created_at": item.get("created_at"),
+        "started_at": item.get("started_at"),
         "steps": [step for entry in steps if (step := as_step(entry))],
     }
 

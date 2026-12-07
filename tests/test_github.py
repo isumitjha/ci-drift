@@ -222,8 +222,9 @@ def test_the_cache_is_private_and_holds_one_file_per_run_attempt(api, cache):
     assert stat.S_IMODE(cache.stat().st_mode) == 0o700
     assert cached_files(cache) == [f"{n}-1.json" for n in range(30000, 30005)] + ["30005-2.json"]
     data = json.loads((cache / "octo-org" / "octo-repo" / "30004-1.json").read_text())
-    assert data["version"] == 1
+    assert data["version"] == 2
     assert [job["name"] for job in data["jobs"]] == ["lint", "test (ubuntu-latest)", "docs"]
+    assert set(data["jobs"][1]) == {"name", "conclusion", "created_at", "started_at", "steps"}
     assert set(data["jobs"][1]["steps"][0]) == {
         "name",
         "number",
@@ -278,8 +279,22 @@ def test_a_corrupt_cache_file_is_fetched_again_and_replaced(api, cache, content,
 def test_cached_entries_of_the_wrong_shape_are_skipped(api, cache, capsys):
     report(api)
     path = cache / "octo-org" / "octo-repo" / "30004-1.json"
-    path.write_text(json.dumps({"version": 1, "jobs": [7, {"name": 3}, {"name": "x", "steps": 5}]}))
-    assert Cache(REPO).read(run()) == [{"name": "x", "conclusion": None, "steps": []}]
+    path.write_text(json.dumps({"version": 2, "jobs": [7, {"name": 3}, {"name": "x", "steps": 5}]}))
+    expected = {"name": "x", "conclusion": None, "created_at": None, "started_at": None}
+    assert Cache(REPO).read(run()) == [expected | {"steps": []}]
+
+
+def test_a_cache_file_from_version_0_1_0_is_fetched_again(api, cache, capsys):
+    report(api)
+    path = cache / "octo-org" / "octo-repo" / "30004-1.json"
+    old = json.loads(path.read_text())
+    for job in old["jobs"]:
+        del job["created_at"], job["started_at"]
+    path.write_text(json.dumps(old | {"version": 1}))
+    api.calls.clear()
+    report(api, "--queue")
+    assert api.paths()[2:] == [f"{RUNS}/30004/jobs"]
+    assert json.loads(path.read_text())["version"] == 2
 
 
 def test_no_cache_reads_and_writes_nothing(api, cache, capsys):
