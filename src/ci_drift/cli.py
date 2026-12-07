@@ -190,6 +190,12 @@ def load_jobs(api: Api, repo: str, runs: list[Run], use_cache: bool) -> dict[int
     return jobs
 
 
+def named(job: str, names: list[str]) -> bool:
+    """Whether `job` is one of `names`, by its full name or by its name without the matrix
+    values in brackets, so that test matches "test (ubuntu-latest, 3.13)"."""
+    return job in names or job.split(" (", 1)[0] in names
+
+
 def analyse(
     runs: list[Run], jobs: dict[int, list[dict]], weeks: list[str], args: argparse.Namespace
 ) -> list[Workflow]:
@@ -198,7 +204,11 @@ def analyse(
         week = week_of(run.started.astimezone(UTC).date())
         if week in weeks:
             workflow = workflows.setdefault(run.path, Workflow(run.workflow, run.path))
-            workflow.add(week, jobs[run.id])
+            workflow.add(
+                week, [job for job in jobs[run.id] if not args.job or named(job["name"], args.job)]
+            )
+    if args.job:  # a workflow without any of the jobs has nothing to show
+        workflows = {path: workflow for path, workflow in workflows.items() if workflow.steps}
     for workflow in workflows.values():
         compared = weeks[: weeks.index(max(workflow.runs)) + 1]
         for step in workflow.steps.values():
@@ -305,6 +315,7 @@ def as_json(
     return {
         "repository": args.repo,
         "workflow": args.workflow,
+        "jobs": args.job,
         "branch": branch,
         "weeks": weeks,
         "min_percent": args.min_percent,
@@ -338,7 +349,13 @@ def report(args: argparse.Namespace, api: Api, today: date) -> int:
             f"GitHub lists at most {MAX_PAGES * PER_PAGE} runs, so older ones are left out; "
             "use --workflow or fewer --weeks to see them all"
         )
-    workflows = analyse(runs, load_jobs(api, args.repo, runs, not args.no_cache), weeks, args)
+    jobs = load_jobs(api, args.repo, runs, not args.no_cache)
+    found_jobs = {job["name"] for listed in jobs.values() for job in listed}
+    for name in args.job or []:
+        if runs and not any(named(job, [name]) for job in found_jobs):
+            warn(f"--job {name}: no job of that name in these runs")
+            return 2
+    workflows = analyse(runs, jobs, weeks, args)
     found = f"{plural(len(runs), 'successful run')} since {since}"
     if args.json:
         # ensure_ascii escapes every control character, so the JSON is safe on a terminal too.
@@ -377,6 +394,13 @@ def main(argv: list[str] | None = None, api: Api = gh_api, today: date | None = 
     )
     parser.add_argument(
         "--branch", metavar="NAME", help="runs on this branch (default: the default branch)"
+    )
+    parser.add_argument(
+        "--job",
+        action="append",
+        metavar="NAME",
+        help="only this job; a matrix job by its name alone covers every combination. "
+        "Repeat for more (default: every job)",
     )
     parser.add_argument(
         "--weeks",

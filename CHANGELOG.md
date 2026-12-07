@@ -6,6 +6,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- `--job NAME` (repeatable) limits the report and the exit status to the named jobs. A matrix job's name without its values covers every combination; a name that matches no job is an error.
 - `--markdown` prints the report as Markdown tables, for a job summary or an issue. Workflow, job and step names are put in code spans, so they cannot add formatting, links or mentions.
 
 ## [0.1.0]

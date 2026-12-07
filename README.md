@@ -47,12 +47,15 @@ The latest week with runs is compared with all the weeks before it. A step is fl
 | ------ | ------- | - |
 | `--workflow FILE` | every workflow | Only runs of this workflow, by file name such as `ci.yml` (or `.github/workflows/ci.yml`) or by its numeric ID |
 | `--branch NAME` | the repository's default branch | Only runs on this branch |
+| `--job NAME` | every job | Only this job; repeat for more |
 | `--weeks N` | 4 | How many weeks to show, the current one included (2 to 52) |
 | `--min-percent PERCENT` | 20 | How much a step's p50 must grow, in percent, to be flagged |
 | `--min-seconds SECONDS` | 30 | How much it must grow in seconds |
 | `--no-cache` | | Neither read nor write the cache |
 | `--json` | | Print the report as JSON |
 | `--markdown` | | Print the report as Markdown, for a job summary or an issue |
+
+`--job` limits the report, and the exit status, to the jobs you name, which is useful when a workflow also has jobs whose speed you do not control, such as a deploy. A matrix job can be named with its values, `--job "test (ubuntu-latest)"`, or without them, `--job test`, which covers every combination. A name that matches no job in the runs is an error, so a typo cannot hide a slowdown.
 
 `--json` has every week of every step, in seconds, with the number of samples, and a `regression` object for flagged steps:
 
@@ -172,7 +175,6 @@ Tests answer API calls from responses in the shape GitHub returns (`tests/fixtur
 
 ## Roadmap
 
-- Only some jobs of a workflow
 - Queue time: how long jobs wait for a runner
 
 ## License
