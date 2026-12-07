@@ -210,6 +210,35 @@ def ordered(workflow: Workflow) -> list[Step]:
     return sorted(workflow.steps.values(), key=lambda step: (step.job, step.number, step.name))
 
 
+def cells(step: Step, weeks: list[str]) -> list[tuple[str, str]]:
+    """The step's p50 and p95 in each week, or dashes for a week it did not run in."""
+    found = []
+    for week in weeks:
+        values = step.durations.get(week)
+        if values:
+            found.append((duration(percentile(values, 0.5)), duration(percentile(values, 0.95))))
+        else:
+            found.append(("-", "-"))
+    return found
+
+
+def change(step: Step) -> str:
+    if not (found := step.regression):
+        return ""
+    percent = found["increase_percent"]
+    return f"+{duration(found['increase_seconds'])}" + (
+        "" if percent is None else f" (+{percent:.0f}%)"
+    )
+
+
+def summary(workflows: list[Workflow], args: argparse.Namespace) -> str:
+    slower = sum(1 for workflow in workflows for step in workflow.steps.values() if step.regression)
+    rule = f"p50 at least {args.min_percent:g}% and {args.min_seconds:g}s above the weeks before"
+    if slower:
+        return f"{plural(slower, 'step')} got slower in the latest week ({rule})."
+    return f"No step got slower in the latest week ({rule})."
+
+
 def text(workflows: list[Workflow], weeks: list[str], args: argparse.Namespace) -> list[str]:
     lines = []
     for workflow in workflows:
@@ -227,26 +256,41 @@ def text(workflows: list[Workflow], weeks: list[str], args: argparse.Namespace) 
             f"  {'job / step':<{width}}" + f"  {'p50':>6} {'p95':>6}" * len(weeks),
         ]
         for step, label in zip(ordered(workflow), labels, strict=True):
-            row = f"  {label:<{width}}"
-            for week in weeks:
-                values = step.durations.get(week)
-                if values:
-                    row += f"  {duration(percentile(values, 0.5)):>6}"
-                    row += f" {duration(percentile(values, 0.95)):>6}"
-                else:
-                    row += f"  {'-':>6} {'-':>6}"
-            if found := step.regression:
-                percent = found["increase_percent"]
-                row += f"  ! +{duration(found['increase_seconds'])}"
-                row += "" if percent is None else f" (+{percent:.0f}%)"
-            lines.append(row)
-    slower = sum(1 for workflow in workflows for step in workflow.steps.values() if step.regression)
-    rule = f"p50 at least {args.min_percent:g}% and {args.min_seconds:g}s above the weeks before"
-    if slower:
-        lines += ["", f"{plural(slower, 'step')} got slower in the latest week ({rule})."]
-    else:
-        lines += ["", f"No step got slower in the latest week ({rule})."]
-    return lines
+            row = f"  {label:<{width}}" + "".join(
+                f"  {p50:>6} {p95:>6}" for p50, p95 in cells(step, weeks)
+            )
+            lines.append(row + (f"  ! {found}" if (found := change(step)) else ""))
+    return [*lines, "", summary(workflows, args)]
+
+
+def code(text: str) -> str:
+    """`text` as a Markdown code span, so a name cannot add formatting, links or user mentions."""
+    fence = "`" * (max(map(len, re.findall("`+", text)), default=0) + 1)
+    pad = " " if text.startswith("`") or text.endswith("`") else ""
+    return f"{fence}{pad}{text}{pad}{fence}"
+
+
+def row(*cells: str) -> str:
+    """A table row. Pipes are escaped, even in code spans, so a name cannot end its cell."""
+    return "| " + " | ".join(cell.replace("|", "\\|") for cell in cells) + " |"
+
+
+def markdown(workflows: list[Workflow], weeks: list[str], args: argparse.Namespace) -> list[str]:
+    lines = []
+    for workflow in workflows:
+        lines += [
+            f"#### {code(workflow.name)} ({code(workflow.path)})",
+            "",
+            row("Job / step", *weeks, "Change"),
+            row(":--", *["--:"] * len(weeks), ":--"),
+            row("Runs", *(str(workflow.runs[week]) for week in weeks), ""),
+        ]
+        for step in ordered(workflow):
+            weekly = (f"{p50} / {p95}" for p50, p95 in cells(step, weeks))
+            flagged = f"**{found}**" if (found := change(step)) else ""
+            lines.append(row(code(f"{step.job} / {step.name}"), *weekly, flagged))
+        lines.append("")
+    return [*lines, summary(workflows, args)]
 
 
 def as_json(
@@ -295,15 +339,23 @@ def report(args: argparse.Namespace, api: Api, today: date) -> int:
             "use --workflow or fewer --weeks to see them all"
         )
     workflows = analyse(runs, load_jobs(api, args.repo, runs, not args.no_cache), weeks, args)
+    found = f"{plural(len(runs), 'successful run')} since {since}"
     if args.json:
         # ensure_ascii escapes every control character, so the JSON is safe on a terminal too.
         print(json.dumps(as_json(workflows, weeks, branch, args), indent=2), flush=True)
+    elif args.markdown:
+        scope = f"{code(args.workflow)} on {code(branch)}" if args.workflow else code(branch)
+        lines = [
+            f"### Step durations: {code(args.repo)}, {scope}",
+            "",
+            f"{found}. Each cell is the p50 / p95 of a step's duration in that week (UTC).",
+        ]
+        if runs:
+            lines += ["", *markdown(workflows, weeks, args)]
+        print("\n".join(printable(line) for line in lines), flush=True)
     else:
         scope = f"{args.workflow} on {branch}" if args.workflow else branch
-        print(
-            printable(f"{args.repo}, {scope}: {plural(len(runs), 'successful run')} since {since}"),
-            flush=True,
-        )
+        print(printable(f"{args.repo}, {scope}: {found}"), flush=True)
         if runs:
             print("\n".join(printable(line) for line in text(workflows, weeks, args)), flush=True)
     return 1 if any(step.regression for w in workflows for step in w.steps.values()) else 0
@@ -350,7 +402,13 @@ def main(argv: list[str] | None = None, api: Api = gh_api, today: date | None = 
     parser.add_argument(
         "--no-cache", action="store_true", help="do not read or write the cache of finished runs"
     )
-    parser.add_argument("--json", action="store_true", help="print the report as JSON")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="print the report as JSON")
+    output.add_argument(
+        "--markdown",
+        action="store_true",
+        help="print the report as Markdown, for a job summary or an issue",
+    )
     parser.add_argument("--version", action="version", version=version("isumitjha-ci-drift"))
     args = parser.parse_args(argv)
     try:
