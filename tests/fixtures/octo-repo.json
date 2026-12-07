@@ -1,0 +1,1572 @@
+{
+ "repos/octo-org/octo-repo": {
+  "id": 1296269,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMjk2MjY5",
+  "name": "octo-repo",
+  "full_name": "octo-org/octo-repo",
+  "private": false,
+  "default_branch": "main",
+  "html_url": "https://github.com/octo-org/octo-repo"
+ },
+ "repos/octo-org/octo-repo/actions/runs/30005/jobs": {
+  "total_count": 3,
+  "jobs": [
+   {
+    "id": 300051,
+    "run_id": 30005,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300051",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300051",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005/job/300051",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T17:00:26Z",
+    "started_at": "2026-11-30T17:00:30Z",
+    "completed_at": "2026-11-30T17:00:45Z",
+    "name": "lint",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-30T17:00:30Z",
+      "completed_at": "2026-11-30T17:00:32Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-30T17:00:32Z",
+      "completed_at": "2026-11-30T17:00:33Z"
+     },
+     {
+      "name": "Run ruff",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-30T17:00:33Z",
+      "completed_at": "2026-11-30T17:00:45Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-30T17:00:45Z",
+      "completed_at": "2026-11-30T17:00:45Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300051",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1030,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300054,
+    "run_id": 30005,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "run_attempt": 2,
+    "node_id": "CR_kwDO300054",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300054",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005/job/300054",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T09:00:06Z",
+    "started_at": "2026-12-01T09:00:10Z",
+    "completed_at": "2026-12-01T09:05:58Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-01T09:00:10Z",
+      "completed_at": "2026-12-01T09:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-01T09:00:13Z",
+      "completed_at": "2026-12-01T09:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-01T09:00:15Z",
+      "completed_at": "2026-12-01T09:05:15Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 4,
+      "started_at": "2026-12-01T09:05:15Z",
+      "completed_at": "2026-12-01T09:05:15Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-01T09:05:15Z",
+      "completed_at": "2026-12-01T09:05:26Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-01T09:05:26Z",
+      "completed_at": "2026-12-01T09:05:57Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-01T09:05:57Z",
+      "completed_at": "2026-12-01T09:05:58Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300054",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1033,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300053,
+    "run_id": 30005,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "run_attempt": 2,
+    "node_id": "CR_kwDO300053",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300053",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005/job/300053",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T09:00:01Z",
+    "started_at": "2026-12-01T09:00:05Z",
+    "completed_at": "2026-12-01T09:00:05Z",
+    "name": "docs",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300053",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1032,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs/30004/jobs": {
+  "total_count": 3,
+  "jobs": [
+   {
+    "id": 300041,
+    "run_id": 30004,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30004",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300041",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300041",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30004/job/300041",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T10:00:26Z",
+    "started_at": "2026-11-30T10:00:30Z",
+    "completed_at": "2026-11-30T10:00:45Z",
+    "name": "lint",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-30T10:00:30Z",
+      "completed_at": "2026-11-30T10:00:32Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-30T10:00:32Z",
+      "completed_at": "2026-11-30T10:00:33Z"
+     },
+     {
+      "name": "Run ruff",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-30T10:00:33Z",
+      "completed_at": "2026-11-30T10:00:45Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-30T10:00:45Z",
+      "completed_at": "2026-11-30T10:00:45Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300041",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1020,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300042,
+    "run_id": 30004,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30004",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300042",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300042",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30004/job/300042",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T10:00:06Z",
+    "started_at": "2026-11-30T10:00:10Z",
+    "completed_at": "2026-11-30T10:12:05Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-30T10:00:10Z",
+      "completed_at": "2026-11-30T10:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-30T10:00:13Z",
+      "completed_at": "2026-11-30T10:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-30T10:00:15Z",
+      "completed_at": "2026-11-30T10:04:55Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 4,
+      "started_at": "2026-11-30T10:04:55Z",
+      "completed_at": "2026-11-30T10:04:55Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 5,
+      "started_at": "2026-11-30T10:04:55Z",
+      "completed_at": "2026-11-30T10:11:35Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-30T10:11:35Z",
+      "completed_at": "2026-11-30T10:12:04Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-30T10:12:04Z",
+      "completed_at": "2026-11-30T10:12:05Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300042",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1021,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300043,
+    "run_id": 30004,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30004",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300043",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300043",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30004/job/300043",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T10:00:01Z",
+    "started_at": "2026-11-30T10:00:05Z",
+    "completed_at": "2026-11-30T10:00:05Z",
+    "name": "docs",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300043",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1022,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs/30003/jobs": {
+  "total_count": 3,
+  "jobs": [
+   {
+    "id": 300031,
+    "run_id": 30003,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30003",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300031",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300031",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30003/job/300031",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-26T10:00:26Z",
+    "started_at": "2026-11-26T10:00:30Z",
+    "completed_at": "2026-11-26T10:00:45Z",
+    "name": "lint",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-26T10:00:30Z",
+      "completed_at": "2026-11-26T10:00:32Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-26T10:00:32Z",
+      "completed_at": "2026-11-26T10:00:33Z"
+     },
+     {
+      "name": "Run ruff",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-26T10:00:33Z",
+      "completed_at": "2026-11-26T10:00:45Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-26T10:00:45Z",
+      "completed_at": "2026-11-26T10:00:45Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300031",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1010,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300032,
+    "run_id": 30003,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30003",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300032",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300032",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30003/job/300032",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-26T10:00:06Z",
+    "started_at": "2026-11-26T10:00:10Z",
+    "completed_at": "2026-11-26T10:04:22Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-26T10:00:10Z",
+      "completed_at": "2026-11-26T10:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-26T10:00:13Z",
+      "completed_at": "2026-11-26T10:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-26T10:00:15Z",
+      "completed_at": "2026-11-26T10:03:20Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-26T10:03:20Z",
+      "completed_at": "2026-11-26T10:03:41Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-26T10:03:41Z",
+      "completed_at": "2026-11-26T10:03:51Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-26T10:03:51Z",
+      "completed_at": "2026-11-26T10:04:21Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-26T10:04:21Z",
+      "completed_at": "2026-11-26T10:04:22Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300032",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1011,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300033,
+    "run_id": 30003,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30003",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300033",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300033",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30003/job/300033",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-26T10:00:01Z",
+    "started_at": "2026-11-26T10:00:05Z",
+    "completed_at": "2026-11-26T10:00:05Z",
+    "name": "docs",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300033",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1012,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs/30002/jobs": {
+  "total_count": 3,
+  "jobs": [
+   {
+    "id": 300021,
+    "run_id": 30002,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30002",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300021",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300021",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30002/job/300021",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-24T10:00:26Z",
+    "started_at": "2026-11-24T10:00:30Z",
+    "completed_at": "2026-11-24T10:00:45Z",
+    "name": "lint",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-24T10:00:30Z",
+      "completed_at": "2026-11-24T10:00:32Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-24T10:00:32Z",
+      "completed_at": "2026-11-24T10:00:33Z"
+     },
+     {
+      "name": "Run ruff",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-24T10:00:33Z",
+      "completed_at": "2026-11-24T10:00:45Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-24T10:00:45Z",
+      "completed_at": "2026-11-24T10:00:45Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300021",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1000,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300022,
+    "run_id": 30002,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30002",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300022",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300022",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30002/job/300022",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-24T10:00:06Z",
+    "started_at": "2026-11-24T10:00:10Z",
+    "completed_at": "2026-11-24T10:13:40Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-24T10:00:10Z",
+      "completed_at": "2026-11-24T10:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-24T10:00:13Z",
+      "completed_at": "2026-11-24T10:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-24T10:00:15Z",
+      "completed_at": "2026-11-24T10:03:10Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-24T10:03:10Z",
+      "completed_at": "2026-11-24T10:03:30Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-24T10:03:30Z",
+      "completed_at": "2026-11-24T10:03:39Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "number": 6,
+      "started_at": "2026-11-24T10:03:39Z",
+      "completed_at": "2026-11-24T10:13:39Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-24T10:13:39Z",
+      "completed_at": "2026-11-24T10:13:40Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300022",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1001,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300023,
+    "run_id": 30002,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30002",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300023",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300023",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30002/job/300023",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-24T10:00:01Z",
+    "started_at": "2026-11-24T10:00:05Z",
+    "completed_at": "2026-11-24T10:00:05Z",
+    "name": "docs",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300023",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1002,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs/30001/jobs": {
+  "total_count": 3,
+  "jobs": [
+   {
+    "id": 300011,
+    "run_id": 30001,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30001",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300011",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300011",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30001/job/300011",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-19T10:00:26Z",
+    "started_at": "2026-11-19T10:00:30Z",
+    "completed_at": "2026-11-19T10:00:45Z",
+    "name": "lint",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-19T10:00:30Z",
+      "completed_at": "2026-11-19T10:00:32Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-19T10:00:32Z",
+      "completed_at": "2026-11-19T10:00:33Z"
+     },
+     {
+      "name": "Run ruff",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-19T10:00:33Z",
+      "completed_at": "2026-11-19T10:00:45Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-19T10:00:45Z",
+      "completed_at": "2026-11-19T10:00:45Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300011",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1087,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300012,
+    "run_id": 30001,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30001",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300012",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300012",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30001/job/300012",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-19T10:00:06Z",
+    "started_at": "2026-11-19T10:00:10Z",
+    "completed_at": "2026-11-19T10:04:18Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-19T10:00:10Z",
+      "completed_at": "2026-11-19T10:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-19T10:00:13Z",
+      "completed_at": "2026-11-19T10:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-19T10:00:15Z",
+      "completed_at": "2026-11-19T10:03:15Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-19T10:03:15Z",
+      "completed_at": "2026-11-19T10:03:37Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-19T10:03:37Z",
+      "completed_at": "2026-11-19T10:03:47Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-19T10:03:47Z",
+      "completed_at": "2026-11-19T10:04:17Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-19T10:04:17Z",
+      "completed_at": "2026-11-19T10:04:18Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300012",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1088,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300013,
+    "run_id": 30001,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30001",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300013",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300013",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30001/job/300013",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-19T10:00:01Z",
+    "started_at": "2026-11-19T10:00:05Z",
+    "completed_at": "2026-11-19T10:00:05Z",
+    "name": "docs",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300013",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1089,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs/30000/jobs": {
+  "total_count": 3,
+  "jobs": [
+   {
+    "id": 300001,
+    "run_id": 30000,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30000",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300001",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300001",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30000/job/300001",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-17T10:00:26Z",
+    "started_at": "2026-11-17T10:00:30Z",
+    "completed_at": "2026-11-17T10:00:45Z",
+    "name": "lint",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-17T10:00:30Z",
+      "completed_at": "2026-11-17T10:00:32Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-17T10:00:32Z",
+      "completed_at": "2026-11-17T10:00:33Z"
+     },
+     {
+      "name": "Run ruff",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-17T10:00:33Z",
+      "completed_at": "2026-11-17T10:00:45Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-17T10:00:45Z",
+      "completed_at": "2026-11-17T10:00:45Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300001",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1077,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300002,
+    "run_id": 30000,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30000",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300002",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300002",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30000/job/300002",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-17T10:00:06Z",
+    "started_at": "2026-11-17T10:00:10Z",
+    "completed_at": "2026-11-17T10:04:05Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-17T10:00:10Z",
+      "completed_at": "2026-11-17T10:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-17T10:00:13Z",
+      "completed_at": "2026-11-17T10:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-17T10:00:15Z",
+      "completed_at": "2026-11-17T10:03:05Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-17T10:03:05Z",
+      "completed_at": "2026-11-17T10:03:23Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-17T10:03:23Z",
+      "completed_at": "2026-11-17T10:03:33Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-17T10:03:33Z",
+      "completed_at": "2026-11-17T10:04:04Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-17T10:04:04Z",
+      "completed_at": "2026-11-17T10:04:05Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300002",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1078,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   },
+   {
+    "id": 300003,
+    "run_id": 30000,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30000",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300003",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300003",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30000/job/300003",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-17T10:00:01Z",
+    "started_at": "2026-11-17T10:00:05Z",
+    "completed_at": "2026-11-17T10:00:05Z",
+    "name": "docs",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300003",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1079,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs/30006/jobs": {
+  "total_count": 1,
+  "jobs": [
+   {
+    "id": 300061,
+    "run_id": 30006,
+    "workflow_name": "CI",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30006",
+    "run_attempt": 1,
+    "node_id": "CR_kwDO300061",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/jobs/300061",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30006/job/300061",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T08:00:06Z",
+    "started_at": "2026-12-02T08:00:10Z",
+    "completed_at": "2026-12-02T08:15:56Z",
+    "name": "test (ubuntu-latest)",
+    "steps": [
+     {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-02T08:00:10Z",
+      "completed_at": "2026-12-02T08:00:13Z"
+     },
+     {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-02T08:00:13Z",
+      "completed_at": "2026-12-02T08:00:15Z"
+     },
+     {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-02T08:00:15Z",
+      "completed_at": "2026-12-02T08:15:15Z"
+     },
+     {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 4,
+      "started_at": "2026-12-02T08:15:15Z",
+      "completed_at": "2026-12-02T08:15:15Z"
+     },
+     {
+      "name": "Check links",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-02T08:15:15Z",
+      "completed_at": "2026-12-02T08:15:25Z"
+     },
+     {
+      "name": "Smoke test",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-02T08:15:25Z",
+      "completed_at": "2026-12-02T08:15:55Z"
+     },
+     {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-02T08:15:55Z",
+      "completed_at": "2026-12-02T08:15:56Z"
+     }
+    ],
+    "check_run_url": "https://api.github.com/repos/octo-org/octo-repo/check-runs/300061",
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "runner_id": 1040,
+    "runner_name": "GitHub Actions 1000",
+    "runner_group_id": 2,
+    "runner_group_name": "GitHub Actions"
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/runs": {
+  "total_count": 7,
+  "workflow_runs": [
+   {
+    "id": 30006,
+    "name": "CI",
+    "node_id": "WFR_kwLO30005",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Make tests slower",
+    "run_number": 1007,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005",
+    "pull_requests": [],
+    "created_at": "2026-12-02T08:00:00Z",
+    "updated_at": "2026-12-01T09:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-02T08:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 7777777,
+     "full_name": "someone/octo-repo"
+    }
+   },
+   {
+    "id": 30005,
+    "name": "CI",
+    "node_id": "WFR_kwLO30005",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1005,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005",
+    "pull_requests": [],
+    "created_at": "2026-11-30T17:00:00Z",
+    "updated_at": "2026-12-01T09:06:00Z",
+    "run_attempt": 2,
+    "run_started_at": "2026-12-01T09:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30004,
+    "name": "CI",
+    "node_id": "WFR_kwLO30004",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1004,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30004",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30004",
+    "pull_requests": [],
+    "created_at": "2026-11-30T10:00:00Z",
+    "updated_at": "2026-11-30T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30003,
+    "name": "CI",
+    "node_id": "WFR_kwLO30003",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1003,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30003",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30003",
+    "pull_requests": [],
+    "created_at": "2026-11-26T10:00:00Z",
+    "updated_at": "2026-11-26T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-26T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30002,
+    "name": "CI",
+    "node_id": "WFR_kwLO30002",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1002,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30002",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30002",
+    "pull_requests": [],
+    "created_at": "2026-11-24T10:00:00Z",
+    "updated_at": "2026-11-24T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-24T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30001,
+    "name": "CI",
+    "node_id": "WFR_kwLO30001",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1001,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30001",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30001",
+    "pull_requests": [],
+    "created_at": "2026-11-19T10:00:00Z",
+    "updated_at": "2026-11-19T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-19T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30000,
+    "name": "CI",
+    "node_id": "WFR_kwLO30000",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1000,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30000",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30000",
+    "pull_requests": [],
+    "created_at": "2026-11-17T10:00:00Z",
+    "updated_at": "2026-11-17T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-17T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   }
+  ]
+ },
+ "repos/octo-org/octo-repo/actions/workflows/ci.yml/runs": {
+  "total_count": 7,
+  "workflow_runs": [
+   {
+    "id": 30006,
+    "name": "CI",
+    "node_id": "WFR_kwLO30005",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Make tests slower",
+    "run_number": 1007,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005",
+    "pull_requests": [],
+    "created_at": "2026-12-02T08:00:00Z",
+    "updated_at": "2026-12-01T09:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-02T08:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 7777777,
+     "full_name": "someone/octo-repo"
+    }
+   },
+   {
+    "id": 30005,
+    "name": "CI",
+    "node_id": "WFR_kwLO30005",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1005,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30005",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30005",
+    "pull_requests": [],
+    "created_at": "2026-11-30T17:00:00Z",
+    "updated_at": "2026-12-01T09:06:00Z",
+    "run_attempt": 2,
+    "run_started_at": "2026-12-01T09:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30004,
+    "name": "CI",
+    "node_id": "WFR_kwLO30004",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1004,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30004",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30004",
+    "pull_requests": [],
+    "created_at": "2026-11-30T10:00:00Z",
+    "updated_at": "2026-11-30T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30003,
+    "name": "CI",
+    "node_id": "WFR_kwLO30003",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1003,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30003",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30003",
+    "pull_requests": [],
+    "created_at": "2026-11-26T10:00:00Z",
+    "updated_at": "2026-11-26T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-26T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30002,
+    "name": "CI",
+    "node_id": "WFR_kwLO30002",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1002,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30002",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30002",
+    "pull_requests": [],
+    "created_at": "2026-11-24T10:00:00Z",
+    "updated_at": "2026-11-24T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-24T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30001,
+    "name": "CI",
+    "node_id": "WFR_kwLO30001",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1001,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30001",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30001",
+    "pull_requests": [],
+    "created_at": "2026-11-19T10:00:00Z",
+    "updated_at": "2026-11-19T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-19T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   },
+   {
+    "id": 30000,
+    "name": "CI",
+    "node_id": "WFR_kwLO30000",
+    "head_branch": "main",
+    "head_sha": "4e2d7c1a9f0b3e6d8c5a2f1b7e9d0c3a6b8f2e4d",
+    "path": ".github/workflows/ci.yml",
+    "display_title": "Merge pull request",
+    "run_number": 1000,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 161335,
+    "url": "https://api.github.com/repos/octo-org/octo-repo/actions/runs/30000",
+    "html_url": "https://github.com/octo-org/octo-repo/actions/runs/30000",
+    "pull_requests": [],
+    "created_at": "2026-11-17T10:00:00Z",
+    "updated_at": "2026-11-17T10:06:00Z",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-17T10:00:00Z",
+    "repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    },
+    "head_repository": {
+     "id": 1296269,
+     "full_name": "octo-org/octo-repo"
+    }
+   }
+  ]
+ }
+}

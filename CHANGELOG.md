@@ -1,0 +1,17 @@
+# Changelog
+
+Notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+### Added
+
+- `ci-drift OWNER/REPO` prints the p50 and p95 duration of every step of the successful runs on the default branch, for each ISO week of the last four, with one table per workflow. `--branch`, `--workflow` and `--weeks` change what is read.
+- Steps whose p50 in the latest week is at least 20% and 30 seconds above their p50 in the weeks before are flagged, and make the exit status 1. `--min-percent` and `--min-seconds` change both thresholds.
+- Skipped, cancelled and failed steps, jobs that did not succeed, and pull requests from forks with a branch of the same name are left out. A re-run job counts once, with its latest attempt.
+- `--json` prints every week of every step, with the number of samples and the regression found.
+- Runs and jobs are read with `gh api`, so gh does the authentication and `ci-drift` never sees a token. gh is only run from absolute `PATH` entries, without a shell and with a timeout.
+- The jobs of each finished run attempt are cached in a private folder in the user's cache directory, so later reports stay well inside the API rate limit. `--no-cache` skips it.
+- Control characters in names and messages from the API are replaced before they reach the terminal.

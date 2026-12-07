@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "isumitjha-ci-drift"
+version = "0.1.0"
+description = "Week-over-week p50/p95 of every GitHub Actions step, with slowdowns flagged"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Sumit Jha" }]
+dependencies = []
+
+[project.scripts]
+ci-drift = "ci_drift.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.17", "ty>=1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ci_drift"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "SIM", "UP"]
