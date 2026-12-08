@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "isumitjha-ci-drift"
-version = "0.1.0"
+version = "0.2.0"
 description = "Week-over-week p50/p95 of every GitHub Actions step, with slowdowns flagged"
 readme = "README.md"
 requires-python = ">=3.13"

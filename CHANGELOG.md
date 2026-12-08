@@ -4,6 +4,8 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
 
 - `--queue` adds how long each job waited for a runner, from its creation to its start, as a `(queued)` row that is flagged like a step.
