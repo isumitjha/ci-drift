@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from importlib.metadata import version
+from typing import Any
 
 from ci_drift.github import (
     MAX_PAGES,
@@ -116,10 +117,14 @@ def plural(number: int, noun: str) -> str:
 @dataclass
 class Step:
     job: str
-    name: str
+    name: str | None  # None for the time the job waited for a runner
     number: int  # its position in the newest run, to list steps in the order they run
     durations: defaultdict[str, list[float]] = field(default_factory=lambda: defaultdict(list))
     regression: dict | None = None
+
+    @property
+    def label(self) -> str:
+        return f"{self.job} / {'(queued)' if self.name is None else self.name}"
 
 
 @dataclass
@@ -127,21 +132,28 @@ class Workflow:
     name: str
     path: str
     runs: Counter[str] = field(default_factory=Counter)
-    steps: dict[tuple[str, str], Step] = field(default_factory=dict)
+    steps: dict[tuple[str, str | None], Step] = field(default_factory=dict)
 
-    def add(self, week: str, jobs: list[dict]) -> None:
+    def add(self, week: str, jobs: list[dict], queue: bool = False) -> None:
         self.runs[week] += 1
         for job in jobs:
             if job["conclusion"] != "success":
                 continue
+            if queue:
+                self.sample(week, job["name"], None, -1, job["created_at"], job["started_at"])
             for step in job["steps"]:
-                start, end = timestamp(step["started_at"]), timestamp(step["completed_at"])
                 # Skipped steps, and failed ones in a job that went on, are left out.
-                if step["conclusion"] != "success" or not start or not end or end < start:
-                    continue
-                key = (job["name"], step["name"])
-                entry = self.steps.setdefault(key, Step(*key, step["number"]))
-                entry.durations[week].append((end - start).total_seconds())
+                if step["conclusion"] == "success":
+                    times = step["started_at"], step["completed_at"]
+                    self.sample(week, job["name"], step["name"], step["number"], *times)
+
+    def sample(
+        self, week: str, job: str, name: str | None, number: int, start: Any, end: Any
+    ) -> None:
+        begun, ended = timestamp(start), timestamp(end)
+        if begun and ended and ended >= begun:
+            entry = self.steps.setdefault((job, name), Step(job, name, number))
+            entry.durations[week].append((ended - begun).total_seconds())
 
 
 def compare(step: Step, weeks: list[str], min_percent: float, min_seconds: float) -> dict | None:
@@ -204,9 +216,8 @@ def analyse(
         week = week_of(run.started.astimezone(UTC).date())
         if week in weeks:
             workflow = workflows.setdefault(run.path, Workflow(run.workflow, run.path))
-            workflow.add(
-                week, [job for job in jobs[run.id] if not args.job or named(job["name"], args.job)]
-            )
+            wanted = [job for job in jobs[run.id] if not args.job or named(job["name"], args.job)]
+            workflow.add(week, wanted, args.queue)
     if args.job:  # a workflow without any of the jobs has nothing to show
         workflows = {path: workflow for path, workflow in workflows.items() if workflow.steps}
     for workflow in workflows.values():
@@ -217,7 +228,9 @@ def analyse(
 
 
 def ordered(workflow: Workflow) -> list[Step]:
-    return sorted(workflow.steps.values(), key=lambda step: (step.job, step.number, step.name))
+    return sorted(
+        workflow.steps.values(), key=lambda step: (step.job, step.number, step.name or "")
+    )
 
 
 def cells(step: Step, weeks: list[str]) -> list[tuple[str, str]]:
@@ -252,7 +265,7 @@ def summary(workflows: list[Workflow], args: argparse.Namespace) -> str:
 def text(workflows: list[Workflow], weeks: list[str], args: argparse.Namespace) -> list[str]:
     lines = []
     for workflow in workflows:
-        labels = [f"{step.job} / {step.name}" for step in ordered(workflow)]
+        labels = [step.label for step in ordered(workflow)]
         labels = [
             label if len(label) <= LABEL_WIDTH else label[: LABEL_WIDTH - 1] + "…"
             for label in labels
@@ -298,7 +311,7 @@ def markdown(workflows: list[Workflow], weeks: list[str], args: argparse.Namespa
         for step in ordered(workflow):
             weekly = (f"{p50} / {p95}" for p50, p95 in cells(step, weeks))
             flagged = f"**{found}**" if (found := change(step)) else ""
-            lines.append(row(code(f"{step.job} / {step.name}"), *weekly, flagged))
+            lines.append(row(code(step.label), *weekly, flagged))
         lines.append("")
     return [*lines, summary(workflows, args)]
 
@@ -401,6 +414,11 @@ def main(argv: list[str] | None = None, api: Api = gh_api, today: date | None = 
         metavar="NAME",
         help="only this job; a matrix job by its name alone covers every combination. "
         "Repeat for more (default: every job)",
+    )
+    parser.add_argument(
+        "--queue",
+        action="store_true",
+        help="also show how long each job waited for a runner, and flag it like a step",
     )
     parser.add_argument(
         "--weeks",

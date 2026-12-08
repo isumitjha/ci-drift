@@ -617,3 +617,56 @@ def test_workflows_without_the_job_are_not_listed(capsys):
     report(api, "--weeks", "2", "--job", "publish")
     out = capsys.readouterr().out
     assert "Release (.github/workflows/release.yml)" in out and "CI (" not in out
+
+
+def wait(api, run_id, seconds, job=1):
+    """Make a job of the run wait `seconds` for a runner."""
+    found = api.responses[f"repos/{REPO}/actions/runs/{run_id}/jobs"]["jobs"][job]
+    started = datetime.fromisoformat(found["started_at"])
+    found["created_at"] = (started - timedelta(seconds=seconds)).isoformat()
+
+
+def test_queue_adds_how_long_each_job_waited_for_a_runner(api, capsys):
+    for run_id in (30004, 30005):
+        wait(api, run_id, 360)
+    assert report(api, "--weeks", "3", "--queue", "--job", "test") == 1
+    out = capsys.readouterr().out.splitlines()
+    assert out[6:8] == [
+        (
+            "  test (ubuntu-latest) / (queued)                     4s     4s      4s     4s   6m00s  6m00s"
+            "  ! +5m56s (+8900%)"
+        ),
+        "  test (ubuntu-latest) / Set up job                   3s     3s      3s     3s      3s     3s",
+    ]
+    assert out[-1] == "2 steps got slower in the latest week " + (
+        "(p50 at least 20% and 30s above the weeks before)."
+    )
+
+
+def test_queue_rows_are_null_steps_in_json(api, capsys):
+    _, data = as_json(api, capsys, "--weeks", "3", "--queue")
+    queued = [entry for entry in data["workflows"][0]["steps"] if entry["step"] is None]
+    assert [entry["job"] for entry in queued] == ["lint", "test (ubuntu-latest)"]
+    assert queued[0]["weeks"]["2026-W49"] == {"samples": 2, "p50": 4.0, "p95": 4.0}
+
+
+def test_queue_is_off_by_default(api, capsys):
+    for run_id in (30004, 30005):
+        wait(api, run_id, 360)
+    _, data = as_json(api, capsys, "--weeks", "3", "--job", "lint")
+    assert all(entry["step"] is not None for entry in data["workflows"][0]["steps"])
+    assert report(api, "--weeks", "3", "--job", "lint") == 0
+
+
+def test_queue_skips_jobs_without_usable_times(api, capsys):
+    jobs = api.responses[f"repos/{REPO}/actions/runs/30005/jobs"]["jobs"]
+    jobs[0]["created_at"] = None
+    wait(api, 30004, -10, job=0)  # created after it started
+    _, data = as_json(api, capsys, "--weeks", "3", "--queue", "--job", "lint")
+    [queued] = [entry for entry in data["workflows"][0]["steps"] if entry["step"] is None]
+    assert queued["weeks"]["2026-W49"] == {"samples": 0, "p50": None, "p95": None}
+
+
+def test_queue_in_markdown(api, capsys):
+    report(api, "--weeks", "3", "--queue", "--markdown", "--job", "lint")
+    assert "| `lint / (queued)` | 4s / 4s | 4s / 4s | 4s / 4s |  |" in capsys.readouterr().out
