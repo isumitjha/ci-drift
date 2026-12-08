@@ -1,6 +1,7 @@
 import copy
 import json
 from datetime import UTC, date, datetime, timedelta
+from importlib.metadata import version
 
 import pytest
 from conftest import RESPONSES, FakeApi
@@ -478,7 +479,7 @@ def test_version_flag(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--version"])
     assert exc.value.code == 0
-    assert capsys.readouterr().out.strip() == "0.1.0"
+    assert capsys.readouterr().out.strip() == version("isumitjha-ci-drift")
 
 
 CELLS = "Each cell is the p50 / p95 of a step's duration in that week (UTC)."
